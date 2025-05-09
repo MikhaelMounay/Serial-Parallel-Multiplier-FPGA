@@ -1,42 +1,45 @@
-                                                    CSCE2301/230 – Digital Design I – Spring 2025  
+                                                  ## CSCE2301/230 – Digital Design I – Spring 2025  
 
-Project 2: 8x8 Signed Serial-Parallel Multiplier (SPM)
+# Project 2: 8x8 Serial-Parallel Multiplier on FPGA (Scrolling Display)
 
-Overview
-This project focuses on designing and implementing an **8-bit Signed Serial-Parallel Multiplier (SPM)**. The design is implemented on the **Basys 3 FPGA** using the **Artix 7** chip. The multiplier takes one 8-bit **serial multiplier** and one 8-bit **parallel multiplicand**, producing a signed 16-bit product. The final output is displayed on the 7-segment displays with digit scrolling support.
+## Overview
 
-Objectives
-- Design a sequential 8x8 signed SPM.
-- Implement the multiplier and display logic on the Basys 3 FPGA.
-- Use control buttons and switches for user interaction.
-- Display the signed product (up to 5 digits) using 4-digit 7-segment displays.
+  This project implements an 8-bit signed Serial-Parallel Multiplier on an FPGA using Verilog. 
+  The result is displayed in binary on four 7-segment displays, with scrollable output controlled by pushbuttons. 
 
- Hardware Interface
+## Objectives
+  - Design a sequential 8x8 signed SPM.
+  - Implement the multiplier and display logic on the Basys 3 FPGA.
+  - Use control buttons and switches for user interaction.
+  - Display the signed product (up to 5 digits) using 4-digit 7-segment displays, 
+    while reserving the left most for the sign.
 
-| Component       | Function                                      |
-|----------------|-----------------------------------------------|
-| `SW7–SW0`       | Input for 8-bit signed **Multiplier**         |
-| `SW15–SW8`      | Input for 8-bit signed **Multiplicand**       |
-| `BTNC`          | Start multiplication process                  |
-| `BTNL` / `BTNR` | Scroll through product digits on display      |
-| `LD0`           | LED indicator for completion of multiplication |
-| `7-Segment`     | Display product in decimal (right 3 digits) + sign (left digit) |
+ ### Inputs
+  - `SW7–SW0`  → Multiplier (8-bit signed)
+  - `SW15–SW8` → Multiplicand (8-bit signed)
+  - `BTNC`     → Start multiplication
+  - `BTNL`     → Scroll left (show more significant bits)
+  - `BTNR`     → Scroll right (show less significant bits)
 
-Project Components
+###  Outputs
+  - `LD0` → Lights up to indicate multiplication is complete
+  - `7-Segment Displays (D3–D0)`:
+    - `D3`: Sign (`-` for negative, blank for positive)
+    - `D2–D0`: 3-bit binary slice of the product (scrollable)
 
-1. Block Diagram 
-   - High-level schematic of system architecture showing datapath, control logic, multiplier, and display drivers.
+## Project Components
 
-2. Logisim Simulations  
-   - `display_driver.circ`: Simulates the logic driving the 7-segment display.  
-   - `spm.circ`: Simulates the Serial-Parallel Multiplier logic.
+  1. Block Diagram 
+     - High-level schematic of system architecture showing datapath, control logic, multiplier, and display drivers.
+  
+  2. Logisim Simulations  
+     - `display_driver.circ`: Simulates the logic driving the 7-segment display.  
+     - `spm.circ`: Simulates the Serial-Parallel Multiplier logic.
+  
+  3. Verilog Design Files  
+     - RTL-compliant code implementing the final SPM and control logic.
+     - Modular and well-documented for synthesis on the Basys 3 FPGA.
 
-3. Verilog Design Files  
-   - RTL-compliant code implementing the final SPM and control logic.
-   - Modular and well-documented for synthesis on the Basys 3 FPGA.
-
-4. Report (10 pages)
-   - Includes design description, implementation process, challenges, validation, and individual contributions.
 
 
 
