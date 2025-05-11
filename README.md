@@ -30,7 +30,7 @@
 ## Project Components
 
   1. Block Diagram 
-     - High-level schematic of system architecture showing datapath, control logic, multiplier, and display drivers.
+     - High-level schematic of system architecture showing datapath, control logic, multiplier, and display drivers. link: https://www.canva.com/design/DAGnEYQS77A/k8mEZOSjG7ItoiJnBfnk9Q/edit?utm_content=DAGnEYQS77A&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton 
   
   2. Logisim Simulations  
      - `display_driver.circ`: Simulates the logic driving the 7-segment display.  
