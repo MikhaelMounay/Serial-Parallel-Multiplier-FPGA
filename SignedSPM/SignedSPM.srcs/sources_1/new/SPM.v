@@ -35,7 +35,6 @@ module SPM(
     always @(posedge clk or posedge rst) begin
         
         if (rst) begin
-            start <= 0;
             done <= 0;
             A_reg <= 0;
             B_reg <= 0;
@@ -56,8 +55,8 @@ module SPM(
             counter <= 8;
         end
         else if (state) begin
-            if (count > 0) begin
-                Product <= Product + (B_shift_reg[0] ? (A_reg << (8 - count)) : 0);
+            if (counter > 0) begin
+                Product <= Product + (B_shift_reg[0] ? (A_reg << (8 - counter)) : 0);
                 
                 B_shift_reg <= B_shift_reg >> 1;
             end

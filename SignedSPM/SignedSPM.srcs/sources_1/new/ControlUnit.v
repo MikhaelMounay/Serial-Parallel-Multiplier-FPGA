@@ -26,8 +26,9 @@ module ControlUnit(
     input [7:0] A, B,
     input ScrollLeftBtn, ScrollRightBtn,
     output done,
-    output [6:0] DisplaySeg0, DisplaySeg1, DisplaySeg2, DisplaySeg3,
-    output reg [3:0] ActiveAnode
+    output [6:0] Seg,
+    output [3:0] ActiveAnode,
+    output StartSignal
     );
     
     wire StartSignal, ScrollLeftSignal, ScrollRightSignal;
@@ -35,21 +36,45 @@ module ControlUnit(
     PushBtnDetector btn1(.clk(clk), .rst(rst), .x(ScrollLeftBtn), .z(ScrollLeftSignal));
     PushBtnDetector btn2(.clk(clk), .rst(rst), .x(ScrollRightBtn), .z(ScrollRightSignal));
     
-    reg [15:0] Product;
+    wire [15:0] Product;
     SPM spm(.clk(clk), .rst(rst), .start(StartSignal), .A(A), .B(B), .Product(Product), .done(done));
     
-    reg [6:0] Seg0, Seg1, Seg2, Seg3, Seg4;
-    DoubleDabble dd(.clk(clk), .rst(rst), .Product(Product), .Seg0(Seg0), .Seg1(Seg1), .Seg2(Seg2), .Seg3(Seg3), .Seg4(Seg4));
+//    wire [6:0] Seg0, Seg1, Seg2, Seg3, Seg4;
+//    DoubleDabble dd(.clk(clk), .rst(rst), .Product(Product), .Seg0(Seg0), .Seg1(Seg1), .Seg2(Seg2), .Seg3(Seg3), .Seg4(Seg4));
+    wire [6:0] BCD[0:4];
+    DoubleDabble dd(.clk(clk), .rst(rst), .Product(Product), .BCD0(BCD[0]), .BCD1(BCD[1]), .BCD2(BCD[2]), .BCD3(BCD[3]), .BCD4(BCD[4]));
     
     reg [1:0] windowStart;
-    always @(ScrollLeftSignal or ScrollRightSignal) begin
-        if (ScrollLeftSignal) windowStart = (windowStart - 1 < 0) ? windowStart : (windowStart - 1);
-        
-        if (ScrollRightSignal) windowStart = (windowStart + 1 > 2) ? windowStart : (windowStart + 1);
+    always @(posedge clk or posedge rst) begin
+        if (rst) windowStart <= 0;
+        else if (ScrollLeftSignal && windowStart - 1 < 0) windowStart <= windowStart - 1;
+        else if (ScrollRightSignal && windowStart + 1 > 2) windowStart <= windowStart + 1;
     end
     
-    always @(posedge clk or posedge rst) begin
-        windowStart <= 0;
-    end    
+    // Seven Segment Selector
+    wire clk_out;
+    clockDivider #(250000) cd(.clk(clk), .rst(rat), .clk_out(clk_out));
+    
+    wire [1:0] segmentSelector;
+    reg [3:0] num;
+    
+    counterModN #(2,4) mod2(.clk(clk_out), .reset(rst), .en(1'b1), .count(segmentSelector));
+    
+    always @(*) begin
+        case(segmentSelector)
+            2'b00: num = Product[15] == 1; // TODO: negative sign
+            2'b01: num = BCD[windowStart];
+            2'b10: num = BCD[windowStart + 1];
+            2'b11: num = BCD[windowStart + 2];
+        endcase
+    end
+    
+    SevenSegDriver sevenSegOneDigit(
+        .en(1'b1),
+        .Switches(segmentSelector),
+        .BCD(num),
+        .Seg(Seg),
+        .ActiveAnode(ActiveAnode)
+    );
     
 endmodule
