@@ -66,5 +66,6 @@ module SPM(
                 state <= 0; 
             end
         end
+        
     end
 endmodule
