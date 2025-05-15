@@ -21,40 +21,30 @@
 
 
 module SevenSegDriver(
-    input clk, rst,
-    input [15:0] Product,
-    output [6:0] Seg0, Seg1, Seg2, Seg3, Seg4
+    input [3:0] BCD,
+    output reg [6:0] Seg
     );
     
-    reg [3:0] BCD0, BCD1, BCD2, BCD3, BCD4;
-    reg [4:0] index;
-    reg [19:0] BCDall;
-    
-    always @(posedge clk or posedge rst) begin
-        
-        if (rst) begin
-            BCD0 <= 0;
-            BCD1 <= 0;
-            BCD2 <= 0;
-            BCD3 <= 0;
-            BCD4 <= 0;
-            
-            index <= 0;
-        end
-        else if (index < 16) begin
-            {BCD4, BCD3, BCD2, BCD1, BCD0} = {BCD4, BCD3, BCD2, BCD1, BCD0} << 1;
-            
-            BCD1[0] <= Product[15 - index];
-            
-            if (BCD0 >= 5) BCD0 <= BCD0 + 3;
-            if (BCD1 >= 5) BCD1 <= BCD1 + 3;
-            if (BCD2 >= 5) BCD2 <= BCD2 + 3;
-            if (BCD3 >= 5) BCD3 <= BCD3 + 3;
-            if (BCD4 >= 5) BCD4 <= BCD4 + 3;
-            
-            index <= index + 1;
-        end
-        
+    always @(*) begin
+        case(num)
+            4'b0000: Seg = 7'b0000001;
+            4'b0001: Seg = 7'b1001111;
+            4'b0010: Seg = 7'b0010010;
+            4'b0011: Seg = 7'b0000110;
+            4'b0100: Seg = 7'b1001100;
+            4'b0101: Seg = 7'b0100100;
+            4'b0110: Seg = 7'b0100000;
+            4'b0111: Seg = 7'b0001111;
+            4'b1000: Seg = 7'b0000000;
+            4'b1001: Seg = 7'b0000100;
+            4'b1010: Seg = 7'b0001000;
+            4'b1011: Seg = 7'b1100000;
+            4'b1100: Seg = 7'b0110001;
+            4'b1101: Seg = 7'b1000010;
+            4'b1110: Seg = 7'b0110000;
+            4'b1111: Seg = 7'b0111000;
+            default: Seg = 7'b1111111;
+         endcase
     end
     
 endmodule
