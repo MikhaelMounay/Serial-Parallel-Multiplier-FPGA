@@ -56,9 +56,10 @@ module SPM(
         end
         else if (state) begin
             if (counter > 0) begin
-                Product <= Product + (B_shift_reg[0] ? (A_reg << (8 - counter)) : 0);
+                Product <= Product + (B_shift_reg[0] ? ({{8{A_reg[7]}}, A_reg} << (8 - counter)) : 0);
                 
-                B_shift_reg <= B_shift_reg >> 1;
+                B_shift_reg <= B_shift_reg[7] ? ({1'b1, B_shift_reg[7:1]}) : (B_shift_reg >> 1);
+                counter <= counter - 1;
             end
             else begin
                 done <= 1;

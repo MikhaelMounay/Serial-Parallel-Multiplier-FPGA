@@ -25,10 +25,11 @@ module ControlUnit(
     input StartBtn,
     input [7:0] A, B,
     input ScrollLeftBtn, ScrollRightBtn,
-    output done,
+//    output done,
     output [6:0] Seg,
     output [3:0] ActiveAnode,
-    output StartSignal
+//    output StartSignal,
+    output Product
     );
     
     wire StartSignal, ScrollLeftSignal, ScrollRightSignal;
@@ -53,7 +54,7 @@ module ControlUnit(
     
     // Seven Segment Selector
     wire clk_out;
-    clockDivider #(250000) cd(.clk(clk), .rst(rat), .clk_out(clk_out));
+    clockDivider #(250000) cd(.clk(clk), .rst(rst), .clk_out(clk_out));
     
     wire [1:0] segmentSelector;
     reg [3:0] num;
