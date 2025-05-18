@@ -28,7 +28,9 @@ module SPM(
     output reg done
     );
     
-    reg [7:0] A_reg, B_reg, B_shift_reg;
+    reg [7:0] A_reg;
+    reg [7:0] B_reg;
+    reg sign;
     reg [3:0] counter;
     reg state;
     
@@ -38,7 +40,6 @@ module SPM(
             done <= 0;
             A_reg <= 0;
             B_reg <= 0;
-            B_shift_reg <= 0;
             Product <= 0;
             counter <= 0;
             state <= 0;
@@ -47,21 +48,25 @@ module SPM(
             state <= 1;
             done <= 0;
             
-            A_reg <= (A[7] & B[7]) ? (~A + 1) : A;
-            B_reg <= (A[7] & B[7]) ? (~B + 1) : B;
-            B_shift_reg <= (A[7] & B[7]) ? (~B + 1) : B;
+            A_reg <= A[7] ? (~A + 1) : A;
+            B_reg <= B[7] ? (~B + 1) : B;
+            sign <= A[7] ^ B[7];
+            // A_reg <= {{8{A[7]}}, A}; // with A as [15:0] not [7:0]
+            // B_reg <= B;
             Product <= 0;
             
             counter <= 8;
         end
         else if (state) begin
             if (counter > 0) begin
-                Product <= Product + (B_shift_reg[0] ? ({{8{A_reg[7]}}, A_reg} << (8 - counter)) : 0);
+                Product <= Product + (B_reg[0] ? ({{8{A_reg[7]}}, A_reg} << (8 - counter)) : 0);
+                // Product <= Product + (B_reg[0] ? (A_reg << (8 - counter)) : 0);
                 
-                B_shift_reg <= B_shift_reg[7] ? ({1'b1, B_shift_reg[7:1]}) : (B_shift_reg >> 1);
+                B_reg <= {B_reg[7], B_reg[7:1]};
                 counter <= counter - 1;
             end
             else begin
+                Product <= sign ? (~Product + 1) : Product;
                 done <= 1;
                 state <= 0; 
             end
