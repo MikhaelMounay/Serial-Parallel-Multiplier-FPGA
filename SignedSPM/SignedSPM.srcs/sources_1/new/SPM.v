@@ -47,9 +47,9 @@ module SPM(
             state <= 1;
             done <= 0;
             
-            A_reg <= A;
-            B_reg <= B;
-            B_shift_reg <= B;
+            A_reg <= (A[7] & B[7]) ? (~A + 1) : A;
+            B_reg <= (A[7] & B[7]) ? (~B + 1) : B;
+            B_shift_reg <= (A[7] & B[7]) ? (~B + 1) : B;
             Product <= 0;
             
             counter <= 8;

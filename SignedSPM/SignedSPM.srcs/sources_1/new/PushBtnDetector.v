@@ -25,12 +25,9 @@ module PushBtnDetector(
     output z
     );
     
-    wire clk_out;
-    clockDivider #(250000) clkdiv(.clk(clk), .rst(rst), .clk_out(clk_out));
-    
     wire db_out;
     debouncer db(
-        .clk(clk_out),
+        .clk(clk),
         .rst(rst),
         .in(x),
         .out(db_out)
@@ -38,13 +35,13 @@ module PushBtnDetector(
     
     wire sig_out;
     synchronizer sync(
-        .clk(clk_out),
+        .clk(clk),
         .sig(db_out),
         .sig1(sig_out)
     );
     
     risingEdgeDetector red(
-        .clk(clk_out),
+        .clk(clk),
         .rst(rst),
         .x(sig_out),
         .z(z)

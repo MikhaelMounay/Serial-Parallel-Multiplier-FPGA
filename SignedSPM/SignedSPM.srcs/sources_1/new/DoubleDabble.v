@@ -21,47 +21,34 @@
 
 
 module DoubleDabble(
-    input clk, rst,
     input [15:0] Product,
-    output [6:0] BCD0, BCD1, BCD2, BCD3, BCD4
-//    output [6:0] Seg0, Seg1, Seg2, Seg3, Seg4
+    output [3:0] BCD0, BCD1, BCD2, BCD3, BCD4
     );
     
-    reg [3:0] BCD0_reg, BCD1_reg, BCD2_reg, BCD3_reg, BCD4_reg;
-    reg [4:0] index;
-//    reg [19:0] BCDall;
+    reg [15:0] Product_reg;
+    reg [19:0] BCDall;
     
-    always @(posedge clk or posedge rst) begin
+    integer i;
+    always @(Product) begin
+        Product_reg = Product[15] ? (~Product + 1) : Product;
+        BCDall = 0;
         
-        if (rst) begin
-            BCD0_reg <= 0;
-            BCD1_reg <= 0;
-            BCD2_reg <= 0;
-            BCD3_reg <= 0;
-            BCD4_reg <= 0;
+        for (i = 0; i < 16; i = i+1) begin
+            if (BCDall[3:0] >= 5) BCDall[3:0] = BCDall[3:0] + 3;
+            if (BCDall[7:4] >= 5) BCDall[7:4] = BCDall[7:4] + 3;
+            if (BCDall[11:8] >= 5) BCDall[11:8] = BCDall[11:8] + 3;
+            if (BCDall[15:12] >= 5) BCDall[15:12] = BCDall[15:12] + 3;
+            if (BCDall[19:16] >= 5) BCDall[19:16] = BCDall[19:16] + 3;
             
-            index <= 0;
-        end
-        else if (index < 16) begin
-            {BCD4_reg, BCD3_reg, BCD2_reg, BCD1_reg, BCD0_reg} = {BCD4_reg, BCD3_reg, BCD2_reg, BCD1_reg, BCD0_reg} << 1;
-            
-            BCD0_reg[0] <= Product[15 - index];
-            
-            if (BCD0_reg >= 5) BCD0_reg <= BCD0_reg + 3;
-            if (BCD1_reg >= 5) BCD1_reg <= BCD1_reg + 3;
-            if (BCD2_reg >= 5) BCD2_reg <= BCD2_reg + 3;
-            if (BCD3_reg >= 5) BCD3_reg <= BCD3_reg + 3;
-            if (BCD4_reg >= 5) BCD4_reg <= BCD4_reg + 3;
-            
-            index <= index + 1;
+            BCDall = {BCDall[18:0], Product_reg[15 - i]};
         end
         
     end
     
-//    SevenSegDriver sevenSegDriver0(.BCD(BCD0), .Seg(Seg0));
-//    SevenSegDriver sevenSegDriver1(.BCD(BCD1), .Seg(Seg1));
-//    SevenSegDriver sevenSegDriver2(.BCD(BCD2), .Seg(Seg2));
-//    SevenSegDriver sevenSegDriver3(.BCD(BCD3), .Seg(Seg3));
-//    SevenSegDriver sevenSegDriver4(.BCD(BCD4), .Seg(Seg4));
+    assign BCD0 = BCDall[3:0];
+    assign BCD1 = BCDall[7:4];
+    assign BCD2 = BCDall[11:8];
+    assign BCD3 = BCDall[15:12];
+    assign BCD4 = BCDall[19:16];
     
 endmodule
