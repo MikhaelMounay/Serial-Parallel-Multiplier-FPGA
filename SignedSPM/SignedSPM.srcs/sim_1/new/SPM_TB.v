@@ -3,7 +3,7 @@
 // Company: 
 // Engineer: 
 // 
-// Create Date: 05/19/2025 12:24:08 AM
+// Create Date: 05/21/2025 04:49:11 AM
 // Design Name: 
 // Module Name: SPM_TB
 // Project Name: 
@@ -24,39 +24,62 @@ module SPM_TB();
 
     reg clk, rst, start;
     reg [7:0] A, B;
-    wire [15:0] Product;
     wire done;
+    wire [15:0] Product;
 
-    SPM spm (
+    SPM spm(
         .clk(clk),
         .rst(rst),
         .start(start),
         .A(A),
         .B(B),
-        .Product(Product),
-        .done(done)
+        .done(done),
+        .Product(Product)
     );
-    
-    always #5 clk = ~clk;
+
+    always begin
+        #5 clk = ~clk;  // Toggle clock every 5 time units
+    end
     
     initial begin
         clk = 0;
         rst = 1;
-        A = 0;
-        B = 0;
         start = 0;
-        #20
+        A = 8'b0;
+        B = 8'b0;
         
+        #20;
         rst = 0;
-        #20
-
-        A = 8'd5;
+        A = 8'd2;
+        B = 8'd9;
+        start = 1;
+        #10;
+        start = 0;
+        
+        #200;
+        rst = 0;
+        A = 8'd8;
+        B = -8'd2;
+        start = 1;
+        #10;
+        start = 0;
+        
+        #200;
+        rst = 0;
+        A = -8'd10;
+        B = 8'd2;
+        start = 1;
+        #10;
+        start = 0;
+        
+        #200;
+        rst = 0;
+        A = -8'd2;
         B = -8'd3;
         start = 1;
-        #10
+        #10;
         start = 0;
-
-        // TODO: another test cases
+        
     end
 
 endmodule

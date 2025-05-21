@@ -3,7 +3,7 @@
 // Company: 
 // Engineer: 
 // 
-// Create Date: 05/15/2025 01:40:03 PM
+// Create Date: 05/21/2025 04:08:48 AM
 // Design Name: 
 // Module Name: SPM
 // Project Name: 
@@ -21,56 +21,51 @@
 
 
 module SPM(
-    input clk, rst,
-    input start,
+    input clk, rst, start,
     input [7:0] A, B,
-    output reg [15:0] Product,
-    output reg done
+    output reg done,
+    output reg [15:0] Product
     );
     
-    reg [7:0] A_reg;
-    reg [7:0] B_reg;
-    reg sign;
-    reg [3:0] counter;
-    reg state;
+    reg [4:0] index;
+    reg shiftRegB;
+    wire p;
+    
+    wire [15:0] shiftB;
+    assign shiftB = {{8{B[7]}},B};
+    
+    SPMbit spm_bit(.clk(clk), .rst(rst | start), .A(A), .B(shiftRegB), .P(p));
+    
+    reg en;
     
     always @(posedge clk or posedge rst) begin
-        
-        if (rst) begin
-            done <= 0;
-            A_reg <= 0;
-            B_reg <= 0;
-            Product <= 0;
-            counter <= 0;
-            state <= 0;
-        end
-        else if (start && state == 0) begin
-            state <= 1;
-            done <= 0;
+        if(rst) begin
+            index <= 5'b0;
+            Product <= 16'd0;
+            en <= 1'b0;
+            done <= 1'b0;
+            shiftRegB <= 1'b0;
+        end else if (start) begin
+            index <= 5'b0;
             
-            A_reg <= A[7] ? (~A + 1) : A;
-            B_reg <= B[7] ? (~B + 1) : B;
-            sign <= A[7] ^ B[7];
-            // A_reg <= {{8{A[7]}}, A}; // with A as [15:0] not [7:0]
-            // B_reg <= B;
-            Product <= 0;
+            en <= 1'b1;
+            done <= 1'b0;
             
-            counter <= 8;
-        end
-        else if (state) begin
-            if (counter > 0) begin
-                Product <= Product + (B_reg[0] ? ({{8{A_reg[7]}}, A_reg} << (8 - counter)) : 0);
-                // Product <= Product + (B_reg[0] ? (A_reg << (8 - counter)) : 0);
-                
-                B_reg <= {B_reg[7], B_reg[7:1]};
-                counter <= counter - 1;
+            shiftRegB <= shiftB[0];
+            
+            Product = 16'd0;
+        end else if (en) begin
+            if(index == 5'd16) begin
+                done <= 1'b1;
+                en <= 1'b0;
             end
-            else begin
-                Product <= sign ? (~Product + 1) : Product;
-                done <= 1;
-                state <= 0; 
-            end
+            
+            Product <= {p,Product[15:1]};
+            
+            shiftRegB <= shiftB[index + 1];
+            
+            index <= index + 1;
         end
-        
     end
+
 endmodule
