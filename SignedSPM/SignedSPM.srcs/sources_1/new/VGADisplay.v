@@ -204,8 +204,8 @@ reg [7:0] negative_sign [0:2];
     end
     
     // === 8. VGA Output (3R-3G-2B) ===
-    assign vgaRed   = (pixel_on | pixel_on_A | pixel_on_B) ? 3'b111 : 3'b000;   
-    assign vgaGreen = (pixel_on | pixel_on_A | pixel_on_B) ? 3'b111 : 3'b000;    
+    assign vgaRed   = (pixel_on | pixel_on_A | pixel_on_B) ? 3'b000 : 3'b000;   
+    assign vgaGreen = (pixel_on | pixel_on_A | pixel_on_B) ? 3'b000 : 3'b000;    
     assign vgaBlue  = (pixel_on | pixel_on_A | pixel_on_B) ? 2'b11 : 2'b00;
     
 endmodule
