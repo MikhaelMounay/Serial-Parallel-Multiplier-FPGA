@@ -92,7 +92,7 @@ module ControlUnit(
         .bcd2(BCD[2]), 
         .bcd3(BCD[1]), 
         .bcd4(BCD[0]),
-       // .A(A), .B(B),
+       .A(A), .B(B),
         .windowStart(windowStart),
         .vgaRed(red),        // Make sure these match the VGADisplay module
         .vgaGreen(green),    // Make sure these match the VGADisplay module
