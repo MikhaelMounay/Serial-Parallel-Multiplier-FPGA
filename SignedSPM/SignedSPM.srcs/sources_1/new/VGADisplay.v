@@ -172,11 +172,11 @@ reg [7:0] negative_sign [0:2];
             end
             
             if (h_count >= 100 && h_count < 164)  // Made digits wider
-                pixel_on_A = font[BCDA[0] * 8 + ((v_count - 180) >> 3)][7 - ((h_count - 100) >> 3)];
+                pixel_on_A = font[BCDA[2] * 8 + ((v_count - 180) >> 3)][7 - ((h_count - 100) >> 3)];
             else if (h_count >= 180 && h_count < 244)
                 pixel_on_A = font[BCDA[1] * 8 + ((v_count - 180) >> 3)][7 - ((h_count - 180) >> 3)];
             else if (h_count >= 260 && h_count < 324)
-                pixel_on_A = font[BCDA[2] * 8 + ((v_count - 180) >> 3)][7 - ((h_count - 260) >> 3)];
+                pixel_on_A = font[BCDA[0] * 8 + ((v_count - 180) >> 3)][7 - ((h_count - 260) >> 3)];
         end
     end
     
@@ -195,11 +195,11 @@ reg [7:0] negative_sign [0:2];
             end
             
             if (h_count >= 100 && h_count < 164)  // Made digits wider
-                pixel_on_B = font[BCDB[0] * 8 + ((v_count - 260) >> 3)][7 - ((h_count - 100) >> 3)];
+                pixel_on_B = font[BCDB[2] * 8 + ((v_count - 260) >> 3)][7 - ((h_count - 100) >> 3)];
             else if (h_count >= 180 && h_count < 244)
                 pixel_on_B = font[BCDB[1] * 8 + ((v_count - 260) >> 3)][7 - ((h_count - 180) >> 3)];
             else if (h_count >= 260 && h_count < 324)
-                pixel_on_B = font[BCDB[2] * 8 + ((v_count - 260) >> 3)][7 - ((h_count - 260) >> 3)];
+                pixel_on_B = font[BCDB[0] * 8 + ((v_count - 260) >> 3)][7 - ((h_count - 260) >> 3)];
         end
     end
     
