@@ -4,11 +4,11 @@ set_property IOSTANDARD LVCMOS33 [get_ports sys_clk]
 create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports sys_clk]
 
 # Reset signal
-set_property PACKAGE_PIN U18 [get_ports sys_rst]						
+set_property PACKAGE_PIN T18 [get_ports sys_rst]						
 set_property IOSTANDARD LVCMOS33 [get_ports sys_rst]
 
 # Input Buttons
-set_property PACKAGE_PIN T18 [get_ports start_btn]						
+set_property PACKAGE_PIN U18 [get_ports start_btn]						
 set_property IOSTANDARD LVCMOS33 [get_ports start_btn]
 set_property PACKAGE_PIN W19 [get_ports scroll_left_btn]						
 set_property IOSTANDARD LVCMOS33 [get_ports scroll_left_btn]
