@@ -1,4 +1,4 @@
-                                                  ## CSCE2301/230 – Digital Design I – Spring 2025  
+## CSCE2301/230 – Digital Design I – Spring 2025  
 
 # Project 2: 8x8 Serial-Parallel Multiplier on FPGA (Scrolling Display)
 
